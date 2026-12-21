@@ -326,10 +326,8 @@ class element extends \mod_contentdesigner\elements {
                     'completion' => isset($completion->completion) && $completion->completion ? true : false,
                     'copyurl' => $copyurl,
                     'learningtools' => $learningtools, // Add the learning tools flag.
-                    'hasbookmarkcapability' => (!empty($chapter->learningtools))
-                        ? has_capability('ltool/bookmarks:createbookmarks', $context) : false,
-                    'hasnotecapability' => (!empty($chapter->learningtools))
-                        ? has_capability('ltool/note:createnote', $context) : false,
+                    'hasbookmarkcapability' => $learningtools['bookmarks'],
+                    'hasnotecapability' => $learningtools['note'],
                 ];
                 // Prevent the next chapters when user needs to complete any of activities.
                 if ($prevent || $chapterprevent) {
@@ -389,6 +387,8 @@ class element extends \mod_contentdesigner\elements {
         // Learning tools data.
         $learningtools = [
             'show' => false,
+            'bookmarks' => false,
+            'note' => false,
             'chapterid' => $chapter->id,
             'bookmarked' => false,
             'notescount' => 0,
@@ -404,24 +404,18 @@ class element extends \mod_contentdesigner\elements {
         // Check if learning tools should be displayed.
         if (!empty($chapter->learningtools) && cdelement_chapter_has_learningtools()) {
             $context = \context_module::instance($this->cmid);
-            $hasbookmarkcapability = has_capability('ltool/bookmarks:createbookmarks', $context);
-            $hasnotescapability = has_capability('ltool/note:createnote', $context);
+            // Only the tools that are enabled, shown on this page and allowed for the user.
+            $learningtools['bookmarks'] = cdelement_chapter_learningtool_available('bookmarks', $context);
+            $learningtools['note'] = cdelement_chapter_learningtool_available('note', $context);
 
-            // Only show learning tools if user has at least one capability.
-            if ($hasbookmarkcapability || $hasnotescapability) {
-                $learningtools['show'] = true;
+            $learningtools['show'] = $learningtools['bookmarks'] || $learningtools['note'];
+            $item = ['itemtype' => 'chapter', 'itemid' => $chapter->id, 'userid' => $USER->id];
+            if ($learningtools['bookmarks']) {
                 // Check if the chapter is bookmarked by the user.
-                $learningtools['bookmarked'] = $DB->record_exists('ltool_bookmarks_data', [
-                    'itemtype' => 'chapter',
-                    'itemid' => $chapter->id,
-                    'userid' => $USER->id,
-                ]);
-
-                $learningtools['notescount'] = $DB->count_records('ltool_note_data', [
-                    'itemtype' => 'chapter',
-                    'itemid' => $chapter->id,
-                    'userid' => $USER->id,
-                ]);
+                $learningtools['bookmarked'] = $DB->record_exists('ltool_bookmarks_data', $item);
+            }
+            if ($learningtools['note']) {
+                $learningtools['notescount'] = $DB->count_records('ltool_note_data', $item);
             }
         }
 

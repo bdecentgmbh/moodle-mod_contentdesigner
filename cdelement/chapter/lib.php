@@ -55,3 +55,33 @@ function cdelement_chapter_has_learningtools() {
     }
     return false;
 }
+
+/**
+ * Whether a Learning Tools tool can be used in a chapter: the tool is enabled in Learning Tools, Learning Tools
+ * is shown on this page (its visibility settings), and the user has the tool's capability. Otherwise the chapter's
+ * button would show but do nothing, because Learning Tools loads the tool's script only where it is available.
+ *
+ * Older Learning Tools versions without these functions are only checked for the capability.
+ *
+ * @param string $tool Tool short name: bookmarks or note
+ * @param \context $context Module context
+ * @return bool
+ */
+function cdelement_chapter_learningtool_available(string $tool, \context $context): bool {
+    global $CFG;
+    if (!cdelement_chapter_has_learningtools()) {
+        return false;
+    }
+    require_once($CFG->dirroot . '/local/learningtools/lib.php');
+    if (
+        function_exists('local_learningtools_get_subplugins')
+            && !array_key_exists($tool, local_learningtools_get_subplugins())
+    ) {
+        return false;
+    }
+    if (function_exists('local_learningtools_tools_visible_on_page') && !local_learningtools_tools_visible_on_page()) {
+        return false;
+    }
+    $capability = ['bookmarks' => 'ltool/bookmarks:createbookmarks', 'note' => 'ltool/note:createnote'][$tool];
+    return get_capability_info($capability) && has_capability($capability, $context);
+}
