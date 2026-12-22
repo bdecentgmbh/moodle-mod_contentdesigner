@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0 (2026112003)
+## 2.0 (2026122200)
 
 Supports Moodle 5.2 and 5.3; requires Moodle 5.2.
 
@@ -74,6 +74,13 @@ Supports Moodle 5.2 and 5.3; requires Moodle 5.2.
   the table is empty; otherwise the upgrade stops and names both tables.
 - The active bookmark and note buttons of Learning Tools on chapters use the primary colour of the theme again
   (Bootstrap 5 colour variable).
+- Learning Tools: the bookmark and note buttons of chapters appear only for tools that are enabled in Learning Tools
+  and shown on the page by its visibility settings (from 1.6, LT-408); before, they stayed and did nothing.
+- The Done button of a chapter is compact next to the Learning Tools buttons again, and takes the whole row only
+  without them; the Learning Tools buttons no longer wrap.
+- Editor: the eye icon hides an element again after showing it, without reloading the editor; hidden elements are
+  dimmed.
+- Outro: the buttons of the outro and of addons (Finish attempt) are on one line with even spacing.
 
 ## 1.6 and earlier
 

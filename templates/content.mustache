@@ -326,7 +326,7 @@
                           {{#count}}
                               {{#completion}}
                                 {{#completionmode}}
-                                  <button class="btn btn-success w-100 text-nowrap complete-chapter" data-chapterid="{{instancedata.id}}">
+                                  <button class="btn btn-success text-nowrap complete-chapter" data-chapterid="{{instancedata.id}}">
                                       {{#pix}} e/tick, core {{/pix}}
                                       {{#str}} completion_manual:done, course {{/str}}
                                   </button>
@@ -334,7 +334,7 @@
                               {{/completion}}
                               {{^completion}}
                                 {{#completionmode}}
-                                <button class="btn btn-outline-secondary w-100 text-nowrap complete-chapter" data-chapterid="{{instancedata.id}}">
+                                <button class="btn btn-outline-secondary text-nowrap complete-chapter" data-chapterid="{{instancedata.id}}">
                                     {{#str}} completion_manual:markdone, course {{/str}}
                                 </button>
                                 {{/completionmode}}

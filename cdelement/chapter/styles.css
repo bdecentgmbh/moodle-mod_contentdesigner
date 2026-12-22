@@ -18,6 +18,10 @@
     &:has(.content-designer-learningtools-toolbar) {
         background-color: #f7f8f9;
     }
+    /* Without Learning Tools buttons, the Done button takes the whole row. */
+    > .complete-chapter:only-child {
+        width: 100%;
+    }
     .content-designer-learningtools-toolbar {
         margin-left: 15px;
         display: flex;
@@ -26,6 +30,7 @@
         .content-designer-learningtool-bookmark,
         .content-designer-learningtool-note {
             height: auto;
+            white-space: nowrap;
             text-decoration: none;
             font-weight: 500;
             border: 0;

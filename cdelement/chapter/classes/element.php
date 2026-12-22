@@ -465,29 +465,17 @@ class element extends \mod_contentdesigner\elements {
         // Check if learning tools should be displayed.
         if (!empty($chapter->learningtools) && cdelement_chapter_has_learningtools()) {
             $context = \context_module::instance($this->cmid);
-            $hasbookmarkcapability = has_capability('ltool/bookmarks:createbookmarks', $context);
-            $hasnotescapability = has_capability('ltool/note:createnote', $context);
-
-            // Only show learning tools if user has at least one capability.
-            if ($hasbookmarkcapability || $hasnotescapability) {
-                $learningtools['show'] = true;
-                $learningtools['canbookmark'] = $hasbookmarkcapability;
-                $learningtools['cannote'] = $hasnotescapability;
+            // Only the tools that are enabled, shown on this page and allowed for the user.
+            $learningtools['canbookmark'] = cdelement_chapter_learningtool_available('bookmarks', $context);
+            $learningtools['cannote'] = cdelement_chapter_learningtool_available('note', $context);
+            $learningtools['show'] = $learningtools['canbookmark'] || $learningtools['cannote'];
+            $item = ['itemtype' => 'chapter', 'itemid' => $chapter->id, 'userid' => $USER->id];
+            if ($learningtools['canbookmark']) {
                 // Check if the chapter is bookmarked by the user.
-                $learningtools['bookmarked'] = $DB->record_exists('ltool_bookmarks_data', [
-                    'itemtype' => 'chapter',
-                    'itemid' => $chapter->id,
-                    'userid' => $USER->id,
-                ]);
-
-                // Learning Tools may be installed without its note tool.
-                if (cdelement_chapter_learningtool_supports_chapters('note')) {
-                    $learningtools['notescount'] = $DB->count_records('ltool_note_data', [
-                        'itemtype' => 'chapter',
-                        'itemid' => $chapter->id,
-                        'userid' => $USER->id,
-                    ]);
-                }
+                $learningtools['bookmarked'] = $DB->record_exists('ltool_bookmarks_data', $item);
+            }
+            if ($learningtools['cannote']) {
+                $learningtools['notescount'] = $DB->count_records('ltool_note_data', $item);
             }
         }
 

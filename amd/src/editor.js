@@ -174,22 +174,21 @@ define(['core/modal', 'core/modal_events', 'core/str', 'core/fragment', 'core/te
 
         var updateStatus = (moduleElement) => {
             let statusElement = moduleElement.querySelector('[data-action="status"] > i');
+            // The new state: visible if the element is hidden now. Dataset values are strings: the template renders
+            // "1" for a visible element, "0" or "" for a hidden one.
+            const visible = ['', '0', 'false'].includes(moduleElement.dataset.visibility ?? '');
             var params = {
                 cmid: cmID,
                 element: moduleElement.dataset.elementshortname,
                 instanceid: moduleElement.dataset.instanceid,
-                visible: moduleElement.dataset.visibility == true ? false : true,
+                visible: visible,
             };
 
-            if (moduleElement.dataset.visibility == true) {
-                statusElement.classList.remove('fa-eye');
-                statusElement.classList.add('fa-eye-slash');
-                moduleElement.dataset.visibility = false;
-            } else {
-                statusElement.classList.remove('fa-eye-slash');
-                statusElement.classList.add('fa-eye');
-                moduleElement.dataset.visibility = true;
-            }
+            statusElement.classList.toggle('fa-eye', visible);
+            statusElement.classList.toggle('fa-eye-slash', !visible);
+            moduleElement.classList.toggle('text-muted', !visible);
+            moduleElement.classList.toggle('not-visible', !visible);
+            moduleElement.dataset.visibility = visible ? '1' : '0';
 
             var promise = Ajax.call([{
                 methodname: 'mod_contentdesigner_update_visibility',
