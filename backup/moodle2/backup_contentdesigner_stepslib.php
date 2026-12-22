@@ -23,6 +23,7 @@
  */
 
 use mod_contentdesigner\editor;
+
 /**
  * Define the complete contentdesigner structure for backup, with file and id annotations.
  */

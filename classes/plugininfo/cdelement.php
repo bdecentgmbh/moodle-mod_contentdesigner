@@ -21,6 +21,7 @@
  * @copyright  2022 bdecent gmbh <https://bdecent.de>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_contentdesigner\plugininfo;
 
 use part_of_admin_tree;
