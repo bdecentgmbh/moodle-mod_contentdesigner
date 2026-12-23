@@ -54,10 +54,9 @@ permissions:
   contents: read
 
 env:
-  # Publish releases to the Moodle Marketplace (bd-workflows' "marketplace" input). Set it to true once 2.0 of
-  # mod_contentdesigner is approved there: the Marketplace only takes new versions of a plugin it has approved, the first one is submitted by
-  # hand at https://moodle.org/plugins.
-  MARKETPLACE: false
+  # Publish releases to the Moodle Marketplace (bd-workflows' "marketplace" input). Only this free plugin goes there;
+  # the Content Designer bundle (moodle-mod_contentdesigner_pro) never does.
+  MARKETPLACE: true
 
 jobs:
   prepare:
