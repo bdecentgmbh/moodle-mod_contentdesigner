@@ -95,21 +95,17 @@ Feature: Check content designer chapter element bookmark tool support
     # Add a bookmark.
     And I click on "Bookmark" "button" in the ".toolbar-block" "css_element"
     Then I should see "Bookmarked" in the ".toolbar-block" "css_element"
-    Then I should see "This chapter bookmarked successfully and you can view the bookmarks under profile / learning tools / bookmarks."
-    Then I follow "Profile" in the user menu
-    And I click on "Bookmarks" "link"
-    Then I should see "C1: Demo content | Acceptance test site | First chapter" in the ".course-item" "css_element"
-    Then I should see "Course 1 / General" in the ".category-item" "css_element"
+    And I should see "This chapter has been bookmarked."
+    And I visit "/local/learningtools/ltool/bookmarks/list.php"
+    Then I should see "1 bookmark in 1 course"
+    And I should see "First chapter" in the ".ltool-overview-item:nth-child(1)" "css_element"
     And I am on the "Demo content" "contentdesigner activity" page
-    Then I should see "Demo content"
-    Then I should see "First chapter"
     Then I should see "Bookmarked" in the ".toolbar-block" "css_element"
     # Remove a bookmark.
     And I click on "Bookmarked" "button" in the ".toolbar-block" "css_element"
-    Then I should see "This chapter bookmark removed and you can view the bookmarks under profile / learning tools / bookmarks."
-    Then I follow "Profile" in the user menu
-    And I click on "Bookmarks" "link"
-    Then I should not see "First chapter: C1: Demo content"
-    Then I should not see "Course 1 / General"
-    Then I should not see "View Activity"
-    And I log out
+    Then I should see "The bookmark for this chapter has been removed."
+    And I should see "Bookmark" in the ".toolbar-block" "css_element"
+    And I should not see "Bookmarked" in the ".toolbar-block" "css_element"
+    And I visit "/local/learningtools/ltool/bookmarks/list.php"
+    Then I should see "No bookmarks yet"
+    And I should not see "First chapter"
