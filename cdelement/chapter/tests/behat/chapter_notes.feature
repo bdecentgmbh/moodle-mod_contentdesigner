@@ -46,87 +46,47 @@ Feature: Check content designer chapter element notes tool support
     And I should see "Take notes" in the ".modal-title" "css_element"
     And I set the field "ltnoteeditor" to "Test note 1"
     And I press "Save changes"
-    Then I should see "Notes added successfully and you can view the note under profile / learning tools / note."
-    # Add second note.
-    Then I should see "Notes" in the ".toolbar-block .content-designer-learningtool-note" "css_element"
-    Then I should see "(1)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
+    Then I should see "Note added. You can view your notes under Profile > Learning Tools > Notes."
+    And I should see "(1)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
+    # Add a second note.
     And I click on "Notes" "button" in the ".toolbar-block" "css_element"
     And I should see "Take notes" in the ".modal-title" "css_element"
     And I set the field "ltnoteeditor" to "Test note 2"
     And I press "Save changes"
-    Then I should see "Notes added successfully and you can view the note under profile / learning tools / note."
-    Then I should see "Notes" in the ".toolbar-block" "css_element"
     Then I should see "(2)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
-    # Notes list page.
-    Then I follow "Profile" in the user menu
-    And I click on "Notes" "link"
-    And I should see "Test note 1" in the ".card-body:nth-of-type(1)" "css_element"
-    And I should see "Test note 2" in the ".card-body:nth-of-type(2)" "css_element"
-    # Edit note on notes list page.
-    And I click on ".edit-block a" "css_element" in the ".card-body:nth-of-type(1) .details-block" "css_element"
-    And I set the field "noteeditor[text]" to "Test note 1 is edited"
-    And I press "Save changes"
-    Then I should see "Successfully edited"
-    Then I should see "Test note 1 is edited" in the ".card-body:nth-of-type(1)" "css_element"
-    # Delete note on notes list page.
-    And I click on ".delete-block a" "css_element" in the ".card-body:nth-of-type(2) .details-block" "css_element"
-    And "Confirm" "dialogue" should be visible
-    Then I should see "Are you absolutely sure you want to completely delete the Note, including their Note and data?"
-    And "Delete" "button" should exist in the "Confirm" "dialogue"
-    When I click on "Delete" "button" in the "Confirm" "dialogue"
-    And I wait until the page is ready
-    Then I should see "Successfully deleted"
-    And I should not see "Test note 2"
+    # Notes page of Learning Tools.
+    And I visit "/local/learningtools/ltool/note/list.php"
+    Then I should see "Test note 1"
+    And I should see "Test note 2"
+    # Delete a note there: the chapter counts one note again.
+    When I open the action menu in ".ltool-overview-item:nth-child(1)" "css_element"
+    And I choose "Delete" in the open action menu
+    And I should see "Are you sure you want to permanently delete this note?"
+    And I press "Delete"
+    Then I should see "Note deleted"
     And I am on the "Demo content" "contentdesigner activity" page
-    Then I should see "Notes" in the ".toolbar-block .content-designer-learningtool-note" "css_element"
     Then I should see "(1)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
 
   @javascript
-  Scenario: Add notes tool for chapter element content.
-    Given I am on the "Demo content" "contentdesigner activity" page logged in as student1
-    Then I should see "Notes" in the ".toolbar-block" "css_element"
-    # Take a note.
-    And I click on "Notes" "button" in the ".toolbar-block" "css_element"
-    And I should see "Take notes" in the ".modal-title" "css_element"
-    And I set the field "ltnoteeditor" to "Test note 1"
-    And I press "Save changes"
-    Then I should see "Notes added successfully and you can view the note under profile / learning tools / note."
-    # Add second note.
-    Then I should see "Notes" in the ".toolbar-block .content-designer-learningtool-note" "css_element"
-    Then I should see "(1)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
-    And I click on "Notes" "button" in the ".toolbar-block" "css_element"
-    And I should see "Take notes" in the ".modal-title" "css_element"
-    And I set the field "ltnoteeditor" to "Test note 2"
-    And I press "Save changes"
-    Then I should see "Notes added successfully and you can view the note under profile / learning tools / note."
-    Then I should see "Notes" in the ".toolbar-block" "css_element"
-    Then I should see "(2)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
-    Then I follow "Profile" in the user menu
-    And I click on "Notes" "link"
-    And I should see "Test note 1" in the ".card-body:nth-of-type(1)" "css_element"
-    And I should see "Test note 2" in the ".card-body:nth-of-type(2)" "css_element"
-    And I am on the "Demo content" "contentdesigner activity" page
-    And I click on "Notes" "button" in the ".toolbar-block" "css_element"
-    And I should see "Test note 2" in the ".modal-body .card-body:nth-of-type(1)" "css_element"
-    And I should see "Test note 1" in the ".modal-body .card-body:nth-of-type(2)" "css_element"
-    # Edit note on modal.
-    And I click on ".edit-action a" "css_element" in the ".modal-body .card-body:nth-of-type(1) .action-block" "css_element"
-    And I set the field "noteeditor[text]" to "Test note 2 is edited"
-    And I press "Save changes"
-    Then I should see "Successfully edited"
-    And I click on "Notes" "button" in the ".toolbar-block" "css_element"
-    Then I should see "Test note 2 is edited" in the ".modal-body .card-body:nth-of-type(1)" "css_element"
-    # Delete note on modal.
-    And I click on ".delete-action a" "css_element" in the ".modal-body .card-body:nth-of-type(2) .action-block" "css_element"
-    And "Confirm" "dialogue" should be visible
-    Then I should see "Are you absolutely sure you want to completely delete the Note, including their Note and data?"
-    And "Delete" "button" should exist in the "Confirm" "dialogue"
-    When I click on "Delete" "button" in the "Confirm" "dialogue"
-    And I wait until the page is ready
-    Then I should see "Successfully deleted"
-    Then I should see "Notes" in the ".toolbar-block .content-designer-learningtool-note" "css_element"
-    Then I should see "(1)" in the ".toolbar-block .content-designer-learningtool-note .badge" "css_element"
-    And I click on "Notes" "button" in the ".toolbar-block" "css_element"
-    And I should not see "Test note 1"
-    And I should see "Test note 2 is edited" in the ".modal-body .card-body:nth-of-type(1)" "css_element"
+  Scenario: Notes are counted for each chapter.
+    Given I am on the "Demo content" "contentdesigner activity" page logged in as teacher1
+    And I click on "Editor" "link" in the ".secondary-navigation" "css_element"
+    And I click on ".contentdesigner-addelement .fa-plus" "css_element"
+    And I click on ".elements-list li[data-element=chapter]" "css_element" in the ".modal-body" "css_element"
+    And I set the following fields to these values:
+      | Title          | Second chapter |
+      | Display title  | 1              |
+      | Visibility     | Visible        |
+      | Learning Tools | Enabled        |
+    And I press "Create element"
     And I log out
+    And I am on the "Demo content" "contentdesigner activity" page logged in as student1
+    And I click on "Notes" "button" in the "//li[contains(concat(' ', normalize-space(@class), ' '), ' chapters-list ')][contains(., 'First chapter')]" "xpath_element"
+    And I should see "Take notes" in the ".modal-title" "css_element"
+    And I set the field "ltnoteeditor" to "Note on the first chapter"
+    And I press "Save changes"
+    Then I should see "(1)" in the "//li[contains(concat(' ', normalize-space(@class), ' '), ' chapters-list ')][contains(., 'First chapter')]//button[contains(@class, 'content-designer-learningtool-note')]//span[contains(@class, 'badge')]" "xpath_element"
+    And "//li[contains(concat(' ', normalize-space(@class), ' '), ' chapters-list ')][contains(., 'Second chapter')]//button[contains(@class, 'content-designer-learningtool-note')]//span[contains(@class, 'badge')]" "xpath_element" should not exist
+    And I reload the page
+    Then I should see "(1)" in the "//li[contains(concat(' ', normalize-space(@class), ' '), ' chapters-list ')][contains(., 'First chapter')]//button[contains(@class, 'content-designer-learningtool-note')]//span[contains(@class, 'badge')]" "xpath_element"
+    And "//li[contains(concat(' ', normalize-space(@class), ' '), ' chapters-list ')][contains(., 'Second chapter')]//button[contains(@class, 'content-designer-learningtool-note')]//span[contains(@class, 'badge')]" "xpath_element" should not exist

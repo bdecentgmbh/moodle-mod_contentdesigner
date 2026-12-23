@@ -89,6 +89,9 @@ jobs:
       - name: Install moodle-plugin-ci
         run: |
           moodle-plugin-ci add-plugin --clone https://github.com/bdecentgmbh/moodle-local_learningtools.git --branch main
+          # Learning Tools 1.4 has private tools as submodules (ltool/customstyles, email, ...): their empty folders
+          # would be installed as plugins without version.php.
+          find moodle-plugin-ci-plugins/moodle-local_learningtools/ltool -mindepth 1 -maxdepth 1 -type d -empty -exec rmdir {} +
           if [ -n "${{ matrix.videotime }}" ]; then
             moodle-plugin-ci add-plugin --clone https://github.com/bdecentgmbh/moodle-mod_videotime.git --branch ${{ matrix.videotime }}
           fi
